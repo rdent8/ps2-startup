@@ -1,0 +1,193 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root{
+  --duration: 16s;
+  --grey: #616A92;
+  --dark: #323641;
+  --light: #7D86AD; /* rough lighten(#616A92, 15%) */
+  --depth: 20vw;
+}
+
+html, body {
+  height: 100%;
+}
+body {
+  display: flex;
+  background: #000;
+  height: 100vh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Play', sans-serif;
+  overflow: hidden;
+}
+
+.screen {
+  width: 100%;
+  padding-top: 75%;
+  position: relative;
+  max-height: 100vh;
+  transform-style: preserve-3d;
+  perspective: 400px;
+  overflow: hidden;
+}
+
+.inner {
+  position: absolute; inset: 0;
+  display: flex; flex-wrap: wrap; align-content: flex-start;
+  padding: 1% 1% 1% 1%;
+  padding-top: 10%;
+  transform-style: preserve-3d;
+  animation: enter var(--duration) cubic-bezier(1,0,.4,1) infinite;
+}
+
+.inner-bg{
+  position: absolute; inset: 0; z-index: -1; opacity: .8;
+  background-image: url(https://res.cloudinary.com/dhpaysqxb/image/upload/v1568580561/nebula_prju57.png);
+  background-size: cover;
+  transform: translateZ(-30vw) scale(1.4);
+}
+
+#grid{
+  display: contents;
+}
+
+.box-container {
+  width: calc(100%/14);
+  padding: 1%;
+  position: relative;
+  z-index: 100;
+  transform-style: preserve-3d;
+}
+
+.box {
+  width: 100%;
+  padding-top: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  background: rgba(90, 100, 145, .95);
+}
+
+.box .top,
+.box .bottom,
+.box .left,
+.box .right {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 1vw rgba(0,255,255,.07);
+}
+
+.box .top {
+  bottom: 100%; left: 0; height: var(--depth);
+  transform-origin: 100% 100%;
+  transform: rotateX(90deg);
+  background: linear-gradient(to top, rgba(150,160,200,.9), rgba(0,0,0,0));
+}
+.box .bottom {
+  top: 100%; left: 0; height: var(--depth);
+  transform-origin: 0% 0%;
+  transform: rotateX(-90deg);
+  background: linear-gradient(to bottom, rgba(110,120,170,.9), rgba(0,0,0,0));
+}
+.box .left {
+  top: 0; right: 100%; width: var(--depth);
+  transform-origin: 100% 100%;
+  transform: rotateY(-90deg);
+  background: linear-gradient(to left, rgba(130,140,185,.9), rgba(0,0,0,0));
+}
+.box .right {
+  top: 0; left: 100%; width: var(--depth);
+  transform-origin: 0% 0%;
+  transform: rotateY(90deg);
+  background: linear-gradient(to right, rgba(130,140,185,.9), rgba(0,0,0,0));
+}
+
+.screen .content {
+  position: absolute; inset: 0;
+  text-align: center;
+  color: #fff;
+  background: transparent;
+  z-index: 200;
+  animation: content var(--duration) infinite;
+}
+.screen .content .branding,
+.screen .content .copyright {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+}
+.screen .content .copyright {
+  font-size: 1.5rem;
+  text-shadow: 0 0 3px #000;
+  opacity: 0;
+  animation: copyright var(--duration) linear infinite;
+}
+.screen .content .branding {
+  font-size: 3rem;
+  opacity: 0;
+  animation: branding var(--duration) cubic-bezier(0,.74,.46,1) infinite;
+}
+
+.particles { position: absolute; inset: 0; z-index: 200; }
+.particles span {
+  display: block; position: absolute;
+  width: 1px; height: 1px; background: #fff;
+}
+
+.particles span:nth-child(1) {
+  left: 70%; top: 70%;
+  box-shadow: 0 0 10px 4px rgba(255,0,0,.8);
+  animation: particle-1 calc(var(--duration)/2) cubic-bezier(0,.74,.46,1) infinite;
+}
+.particles span:nth-child(2) {
+  left: 70%; top: 50%;
+  box-shadow: 0 0 10px 4px rgba(0,255,0,.8);
+  animation: particle-2 calc(var(--duration)/2) cubic-bezier(0,.74,.46,1) infinite;
+}
+.particles span:nth-child(3) {
+  left: 15%; top: 75%;
+  box-shadow: 0 0 10px 4px rgba(0,0,255,.8);
+  animation: particle-3 calc(var(--duration)/2) cubic-bezier(0,.74,.46,1) infinite;
+}
+
+.is-small { font-size: .3em; }
+
+@keyframes enter {
+  0% { transform: rotate(-20deg); }
+  60%,100% { transform: rotate(100deg) scale(4); }
+}
+@keyframes copyright {
+  0%,5% { opacity: 0; }
+  10%,35% { opacity: 1; }
+  40%,100% { opacity: 0; }
+}
+@keyframes content {
+  0% { background-color: #000; }
+  5%,43% { background: transparent; }
+  48%,100% { background-color: #000; }
+}
+@keyframes branding {
+  0%,65% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.5); }
+  68%,93% { opacity: 1; transform: translate3d(-50%,-50%,0) scale(1); }
+  96%,100% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(1.5); }
+}
+@keyframes particle-1 {
+  0% { opacity: 0; transform: none; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(-25vw, -20vw); opacity: 0; }
+}
+@keyframes particle-2 {
+  0% { opacity: 0; transform: none; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(-40vw, 10vw); opacity: 0; }
+}
+@keyframes particle-3 {
+  0% { opacity: 0; transform: none; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(45vw, -20vw); opacity: 0; }
+}
